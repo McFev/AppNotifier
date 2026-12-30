@@ -64,4 +64,16 @@
         <item>Enhanced (show more detail)</item>
     </string-array>
 
+    <string name="app_list_title">Updated apps</string>
+    <string name="app_list_summary">View update history, frequency, and changelogs</string>
+    <string name="app_list_empty">No app updates tracked yet.\nUpdates will appear here after apps are updated.</string>
+    <string name="last_updated">Last updated: %s</string>
+    <string name="update_frequency_once">Update frequency: first update tracked</string>
+    <string name="update_frequency_days">Update frequency: ~every %d days</string>
+    <string name="update_frequency_weeks">Update frequency: ~every %d weeks</string>
+    <string name="update_frequency_months">Update frequency: ~every %d months</string>
+    <string name="update_frequency_hours">Update frequency: ~every %d hours</string>
+    <string name="changelog_api_url_title">Changelog API URL</string>
+    <string name="changelog_api_url_summary">Use {package} as placeholder for package name. Example: https://api.example.com/changelog/{package}</string>
+
 </resources>
