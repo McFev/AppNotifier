@@ -34,7 +34,9 @@ import androidx.core.net.toUri
 import com.farmerbb.appnotifier.models.AppUpdateInfo
 import com.farmerbb.appnotifier.receivers.InstallNotificationDismissedReceiver
 import com.farmerbb.appnotifier.receivers.UpdateNotificationDismissedReceiver
+import com.farmerbb.appnotifier.repository.AppTracker
 import com.farmerbb.appnotifier.room.AppUpdateDAO
+import com.farmerbb.appnotifier.ui.AppListActivity
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +51,7 @@ class NotificationController @Inject constructor(
     private val context: Context,
     private val pref: SharedPreferences,
     private val dao: AppUpdateDAO,
+    private val appTracker: AppTracker,
     private val manager: NotificationManager
 ) {
 
@@ -71,6 +74,8 @@ class NotificationController @Inject constructor(
                 list = getAllUpdates().plus(info).reversed()
                 insert(info)
             }
+
+            appTracker.trackUpdate(pkgInfo, info.label)
 
             buildAppUpdateNotification(list, lazy { getIcon(pkgInfo) })
         }
@@ -114,9 +119,9 @@ class NotificationController @Inject constructor(
         val channelId = "app_updates"
         context.createNotificationChannel(channelId)
 
-        val pendingContentIntent = getAppUpdateContentIntent()?.let { contentIntent ->
-            PendingIntent.getActivity(context, 0, contentIntent, FLAGS)
-        }
+        val pendingContentIntent = PendingIntent.getActivity(
+            context, 0, getAppUpdateContentIntent(), FLAGS,
+        )
 
         val deleteIntent = Intent(context, UpdateNotificationDismissedReceiver::class.java).apply {
             setPackage(BuildConfig.APPLICATION_ID)
@@ -141,7 +146,7 @@ class NotificationController @Inject constructor(
                 }
             })
             .setColor(ContextCompat.getColor(context, R.color.colorPrimary))
-         // .setAutoCancel(true)
+            .setAutoCancel(true)
             .setDeleteIntent(pendingDeleteIntent)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
 
@@ -296,16 +301,9 @@ class NotificationController @Inject constructor(
         }
     }
 
-    fun getAppUpdateContentIntent(): Intent? {
-        if (!context.isPlayStoreInstalled()) return null
-
-        val intent = Intent("com.google.android.finsky.VIEW_MY_DOWNLOADS")
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-
-        with(context.packageManager) {
-            return intent.resolveActivity(this)?.let { intent }
-                ?: getLaunchIntentForPackage(PLAY_STORE_PACKAGE)
-        }
+    fun getAppUpdateContentIntent(): Intent {
+        return Intent(context, AppListActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     }
 
     fun getAppInstallContentIntent(packageName: String): Intent? {

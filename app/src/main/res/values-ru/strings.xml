@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2020 Braden Farmer
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <string name="app_name">AppNotifier</string>
+    <string name="app_name_debug">AppNotifier (Debug)</string>
+
+    <plurals name="apps_updated_header">
+        <item quantity="one">%d приложение обновлено</item>
+        <item quantity="few">%d приложения обновлены</item>
+        <item quantity="other">%d приложений обновлены</item>
+    </plurals>
+
+    <plurals name="apps_updated_footer">
+        <item quantity="one">%d другой</item>
+        <item quantity="few">%d других</item>
+        <item quantity="other">%d других</item>
+    </plurals>
+
+    <string name="apps_updated_1">%s</string>
+    <string name="apps_updated_2">%1$s и %2$s</string>
+    <string name="apps_updated_3">%1$s, %2$s и %3$s</string>
+    <string name="apps_updated_4">%1$s, %2$s, %3$s и %4$s</string>
+    <string name="apps_updated_other">%1$s, %2$s, %3$s, %4$s и %5$s</string>
+
+    <string name="app_updates">Обновления приложений</string>
+    <string name="app_installs">Установки приложения</string>
+    <string name="foreground_service">Foreground service</string>
+
+    <string name="listening_for_app_updates_header">Прослушивание установок и обновлений приложений</string>
+    <string name="listening_for_app_updates_content">Вы можете отключить это уведомление, нажав здесь. Уведомления об установках и обновлениях вашего приложения по-прежнему будут отображаться.</string>
+
+    <string name="successfully_installed">Успешно установлено</string>
+
+    <string name="notification_types">Показывать мне уведомления для&#8230;</string>
+    <string name="notify_installs">Устанавливается новое</string>
+    <string name="notify_updates">Обновления существующего</string>
+
+    <string name="update_sources">&#8230;когда я устанавливаю или обновляю приложения из</string>
+    <string name="notify_play_store">Google Play Store</string>
+    <string name="notify_other_sources">Другие источники</string>
+
+    <string name="about_header">О AppNotifier</string>
+    <string name="about_content">AppNotifier восстанавливает отсутствующие обновления приложений Google Play и уведомления об их установке.\n\n&#169; %d Braden Farmer\n\nНажмите здесь, чтобы проверить наличие обновлений или оставить оценку!</string>
+
+    <string name="notification_text_style">Стиль текста уведомлений</string>
+    <string name="show_uninstall_button_title">Показывать кнопку удаления в уведомлении</string>
+    <string name="show_uninstall_button_summary">(для недавно установленных приложений)</string>
+    <string name="uninstall">Удалить</string>
+
+    <string-array name="notification_text_style_entries">
+        <item>Оригинал (имитирует Play Store)</item>
+        <item>Улучшенный (показать подробнее)</item>
+    </string-array>
+
+    <string name="app_list_title">Обновлённые приложения</string>
+    <string name="app_list_summary">Просмотр истории обновлений, частоты и списка изменений</string>
+    <string name="app_list_empty">Обновления приложений ещё не отслеживаются.\nОни появятся здесь после обновления приложений.</string>
+    <string name="last_updated">Последнее обновление: %s</string>
+    <string name="update_frequency_once">Частота обновлений: первое отслеженное обновление</string>
+    <string name="update_frequency_days">Частота обновлений: ~каждые %d дней</string>
+    <string name="update_frequency_weeks">Частота обновлений: ~каждые %d недель</string>
+    <string name="update_frequency_months">Частота обновлений: ~каждые %d месяцев</string>
+    <string name="update_frequency_hours">Частота обновлений: ~каждые %d часов</string>
+    <string name="changelog_api_url_title">URL API списка изменений</string>
+    <string name="changelog_api_url_summary">Используйте {package} как заполнитель для имени пакета. Пример: https://api.example.com/changelog/{package}</string>
+
+</resources>

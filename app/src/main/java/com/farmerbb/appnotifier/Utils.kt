@@ -108,4 +108,7 @@ const val APP_INSTALL_GROUP = "app_install_group"
 const val PACKAGE_NAME = "package_name"
 const val PLAY_STORE_PACKAGE = "com.android.vending"
 
+// Same link as the Download badge in README.md
+const val APP_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.farmerbb.appnotifier"
+
 const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE

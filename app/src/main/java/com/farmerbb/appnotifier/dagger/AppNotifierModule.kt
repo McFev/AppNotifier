@@ -44,8 +44,24 @@ import dagger.hilt.components.SingletonComponent
                     execSQL("ALTER TABLE AppUpdateInfo ADD COLUMN version TEXT")
                     execSQL("ALTER TABLE AppUpdateInfo ADD COLUMN isInstall INTEGER NOT NULL DEFAULT 0")
                 }
+            }, object: Migration(2, 3) {
+                override fun migrate(database: SupportSQLiteDatabase) = with(database) {
+                    execSQL("""
+                        CREATE TABLE IF NOT EXISTS TrackedApp (
+                            packageName TEXT NOT NULL PRIMARY KEY,
+                            label TEXT NOT NULL,
+                            lastUpdatedAt INTEGER NOT NULL,
+                            firstUpdatedAt INTEGER NOT NULL,
+                            updateCount INTEGER NOT NULL,
+                            latestChangesDescription TEXT,
+                            latestVersion TEXT
+                        )
+                    """.trimIndent())
+                }
             })
             .build()
 
     @Provides fun provideDAO(db: AppUpdateDatabase) = db.getDAO()
+
+    @Provides fun provideTrackedAppDAO(db: AppUpdateDatabase) = db.getTrackedAppDAO()
 }

@@ -20,16 +20,18 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import com.farmerbb.appnotifier.models.AppUpdateInfo
+import com.farmerbb.appnotifier.models.TrackedApp
 import java.util.*
 
 @Database(
-    entities = [AppUpdateInfo::class],
-    version = 2,
+    entities = [AppUpdateInfo::class, TrackedApp::class],
+    version = 3,
     exportSchema = false
 )
 @TypeConverters(DateConverter::class)
 abstract class AppUpdateDatabase: RoomDatabase() {
     abstract fun getDAO(): AppUpdateDAO
+    abstract fun getTrackedAppDAO(): TrackedAppDAO
 }
 
 class DateConverter {

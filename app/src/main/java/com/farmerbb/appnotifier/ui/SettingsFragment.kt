@@ -26,10 +26,14 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import androidx.preference.CheckBoxPreference
+import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.core.net.toUri
 import com.farmerbb.appnotifier.*
+import com.farmerbb.appnotifier.api.ChangelogApiService
+import com.farmerbb.appnotifier.ui.AppListActivity
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
 import javax.inject.Inject
@@ -53,7 +57,7 @@ class SettingsFragment: PreferenceFragmentCompat() {
             summary = getString(R.string.about_content, calendar.get(Calendar.YEAR))
 
             setOnPreferenceClickListener {
-                val intent = getPlayStoreLaunchIntent(BuildConfig.APPLICATION_ID).apply {
+                val intent = Intent(Intent.ACTION_VIEW, APP_PLAY_STORE_URL.toUri()).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK
                 }
 
@@ -83,6 +87,23 @@ class SettingsFragment: PreferenceFragmentCompat() {
             listener.onPreferenceChange(this, pref.getString(key, "original"))
 
             recreateNotification = true
+        }
+
+        findPreference<EditTextPreference>(ChangelogApiService.PREF_KEY)?.apply {
+            summary = pref.getString(key, "").orEmpty().ifBlank {
+                getString(R.string.changelog_api_url_summary)
+            }
+            setOnPreferenceChangeListener { _, newValue ->
+                summary = newValue.toString().ifBlank {
+                    getString(R.string.changelog_api_url_summary)
+                }
+                true
+            }
+        }
+
+        findPreference<Preference>("app_list")?.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), AppListActivity::class.java))
+            true
         }
     }
 
