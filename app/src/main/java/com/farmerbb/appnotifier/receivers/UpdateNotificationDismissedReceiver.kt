@@ -31,8 +31,14 @@ class UpdateNotificationDismissedReceiver: BroadcastReceiver() {
     @Inject lateinit var dao: AppUpdateDAO
 
     override fun onReceive(context: Context, intent: Intent) {
+        val pendingResult = goAsync()
+
         CoroutineScope(Dispatchers.IO).launch {
-            dao.deleteAllUpdates()
+            try {
+                dao.deleteAllUpdates()
+            } finally {
+                pendingResult.finish()
+            }
         }
     }
 }

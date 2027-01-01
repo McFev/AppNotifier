@@ -106,6 +106,7 @@ const val APP_INSTALL_ID = Integer.MAX_VALUE - 2
 
 const val APP_INSTALL_GROUP = "app_install_group"
 const val PACKAGE_NAME = "package_name"
+const val OPENED_FROM_NOTIFICATION = "opened_from_notification"
 const val PLAY_STORE_PACKAGE = "com.android.vending"
 
 // Same link as the Download badge in README.md

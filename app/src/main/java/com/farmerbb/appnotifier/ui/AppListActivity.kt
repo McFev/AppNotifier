@@ -21,6 +21,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.farmerbb.appnotifier.NotificationController
+import com.farmerbb.appnotifier.OPENED_FROM_NOTIFICATION
 import com.farmerbb.appnotifier.R
 import com.farmerbb.appnotifier.room.TrackedAppDAO
 import dagger.hilt.android.AndroidEntryPoint
@@ -31,10 +33,16 @@ import javax.inject.Inject
 class AppListActivity : AppCompatActivity() {
 
     @Inject lateinit var trackedAppDAO: TrackedAppDAO
+    @Inject lateinit var controller: NotificationController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_app_list)
+
+        // Opened by tapping the "apps updated" notification:
+        // acknowledge all updates, so the counter starts fresh on the next app update
+        if(intent?.getBooleanExtra(OPENED_FROM_NOTIFICATION, false) == true)
+            controller.clearAppUpdates()
 
         supportActionBar?.apply {
             setDisplayHomeAsUpEnabled(true)

@@ -33,9 +33,14 @@ class InstallNotificationDismissedReceiver: BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val packageName = intent.getStringExtra(PACKAGE_NAME).orEmpty()
+        val pendingResult = goAsync()
 
         CoroutineScope(Dispatchers.IO).launch {
-            dao.deleteInstall(packageName)
+            try {
+                dao.deleteInstall(packageName)
+            } finally {
+                pendingResult.finish()
+            }
         }
     }
 }

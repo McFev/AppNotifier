@@ -250,6 +250,12 @@ class NotificationController @Inject constructor(
         }
     }
 
+    fun clearAppUpdates() {
+        CoroutineScope(Dispatchers.IO).launch {
+            dao.deleteAllUpdates()
+        }
+    }
+
     @Suppress("DEPRECATION")
     private fun verifyPrefs(packageName: String): Boolean {
         val fromPlayStore = context.packageManager.getInstallerPackageName(packageName) == PLAY_STORE_PACKAGE
@@ -304,6 +310,7 @@ class NotificationController @Inject constructor(
     fun getAppUpdateContentIntent(): Intent {
         return Intent(context, AppListActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .putExtra(OPENED_FROM_NOTIFICATION, true)
     }
 
     fun getAppInstallContentIntent(packageName: String): Intent? {
